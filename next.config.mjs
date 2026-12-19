@@ -1,8 +1,17 @@
 /** @type {import('next').NextConfig} */
+
 const nextConfig = {
   /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  cacheComponents: false,
+  // Weak on purpose: an old header that browsers no longer act on
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: [{ key: "X-XSS-Protection", value: "1; mode=block" }],
+      },
+    ];
+  },
   turbopack: {
     rules: {
       "*.css": {
